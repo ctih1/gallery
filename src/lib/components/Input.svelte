@@ -1,5 +1,6 @@
 <script lang="ts">
-    import type { Snippet } from "svelte";
+    import { browser } from "$app/environment";
+    import { onMount, type Snippet } from "svelte";
     import type { HTMLInputAttributes } from "svelte/elements";
     import { fade } from "svelte/transition";
     import { twMerge } from "tailwind-merge";
@@ -20,7 +21,10 @@
         children?: Snippet;
     } = $props();
 
-    let id = $derived(label || (Math.random() * 10000).toString().replace(".", ""));
+    let id = $derived(
+        label?.replaceAll(" ", "_").toLowerCase() ||
+            (Math.random() * 10000).toString().replace(".", "")
+    );
 
     let hintShown: boolean = $state(false);
 
@@ -58,6 +62,16 @@
     function calculateSliderPercentage(val: number): number {
         return (val - Number(rest.min)) / (Number(rest.max) - Number(rest.min));
     }
+
+    onMount(() => {
+        if (browser) {
+            const params = new URLSearchParams(window.location.search);
+            const assignedValue = params.get(id);
+            if (assignedValue) {
+                value = assignedValue;
+            }
+        }
+    });
 </script>
 
 {#if rest.type === "range"}

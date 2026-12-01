@@ -282,7 +282,7 @@
                             <WeatherBox {weatherData}></WeatherBox>
                         </div>
                         <code
-                            class="h-fit max-h-[300px] w-96 max-w-2xl rounded-2xl bg-zinc-900/60 p-2 md:w-full"
+                            class="h-fit max-h-[300px] w-96 w-full max-w-2xl rounded-2xl bg-zinc-900/60 p-2 md:w-full"
                         >
                             <p>website@ctih1.fi:~$ ./stuff.sh</p>
                             <p>air_temp={localClimateData["temp"]} *C</p>

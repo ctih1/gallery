@@ -1,6 +1,7 @@
 <script lang="ts">
     import { browser } from "$app/environment";
     import { page } from "$app/state";
+    import Blobby from "$lib/components/Blobby.svelte";
     import Holder from "$lib/components/Holder.svelte";
     import { onMount } from "svelte";
     import "../app.css";
@@ -62,6 +63,12 @@
             }
         }
     });
+
+    const isDefaultLayout = $state(
+        page.url.pathname !== "/" &&
+            page.error?.message === undefined &&
+            !page.url.pathname.startsWith("/error")
+    );
 </script>
 
 <svelte:head>
@@ -91,11 +98,38 @@
     class:home-dark={page.url.pathname === "/"}
     class:body-error={page.error?.message !== undefined || page.url.pathname.startsWith("/error")}
     class:controller-body={page.url.pathname === "/tools/controller"}
-    class:default-body={page.url.pathname !== "/" &&
-        page.error?.message === undefined &&
-        !page.url.pathname.startsWith("/error")}
+    class:default-body={isDefaultLayout}
     class="pointer-events-none fixed -z-50 h-full min-h-screen w-full"
-></div>
+>
+    {#if isDefaultLayout}
+        <div class="relative h-full w-full opacity-70 blur-[100px]">
+            <Blobby
+                amount={4}
+                sizePercentage={2.0}
+                style={`background-color: #2b7fff`}
+                class="scale-150 bg-blue-500 opacity-20 duration-[16s]"
+                intervalSeconds={8}
+                reusePercentage={0.5}
+            />
+            <Blobby
+                amount={40}
+                sizePercentage={0.8}
+                class="scale-110 opacity-60 duration-[8s]"
+                style={`background-color: #9810fa`}
+                intervalSeconds={4}
+                reusePercentage={0}
+            />
+            <Blobby
+                amount={8}
+                sizePercentage={0.8}
+                class="scale-125 opacity-40 duration-[16s]"
+                style={`background-color: #2b7fff`}
+                intervalSeconds={8}
+                reusePercentage={0}
+            />
+        </div>
+    {/if}
+</div>
 
 {#if uptimeDownItems.length >= 1}
     <div class="w-full bg-red-500/20 pr-2 pb-2 pl-2">

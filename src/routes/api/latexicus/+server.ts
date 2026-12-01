@@ -23,12 +23,6 @@ export async function POST({ request, url }) {
     });
 
     console.log(await res.text());
-    console.log(
-        new URLSearchParams({
-            chat_id: TG_CHAT_ID,
-            text: `${latexText}->${outputText}:${latexicusVersion}`
-        }).toString()
-    );
 
     return new Response(JSON.stringify({ ok: res.ok }), {
         headers: {
